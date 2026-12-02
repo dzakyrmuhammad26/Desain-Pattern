@@ -1539,13 +1539,29 @@ code, pre {
 }
 
 .dp-mermaid-svg-host .edgeLabel,
-.dp-mermaid-svg-host .edgeLabel p {
+.dp-mermaid-svg-host .edgeLabel span,
+.dp-mermaid-svg-host .edgeLabel p,
+.dp-mermaid-svg-host .edgeLabel div {
   font-size: 12px !important;
-  font-weight: 500;
+  font-weight: 600 !important;
   color: var(--text-secondary) !important;
+  fill: var(--text-secondary) !important;
+  background-color: transparent !important;
+}
+
+.dp-mermaid-svg-host .edgeLabel .labelBkg,
+.dp-mermaid-svg-host .labelBkg {
   background-color: var(--bg-canvas) !important;
-  padding: 2px 6px !important;
-  border-radius: 4px;
+  opacity: 1 !important;
+}
+
+.dp-mermaid-svg-host .edgeLabel rect {
+  fill: var(--bg-canvas) !important;
+  opacity: 1 !important;
+}
+
+.dp-mermaid-svg-host foreignObject {
+  overflow: visible !important;
 }
 
 .dp-mermaid-svg-host .classTitle {
@@ -1613,4 +1629,36 @@ figcaption.dp-uml-caption {
 
 figcaption.dp-uml-caption strong {
   color: var(--text-primary);
+}
+
+/* Compact 1-viewport UML diagram sizing */
+figure.dp-uml-wrapper {
+  padding: 12px 14px;
+  margin: 14px 0 18px 0;
+}
+
+.dp-mermaid-stage {
+  padding: 10px 12px;
+  min-height: 140px;
+}
+
+.dp-mermaid-svg-host {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dp-mermaid-svg-host svg {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: clamp(240px, 50vh, 430px) !important;
+  display: block;
+  margin: 0 auto;
+}
+
+.dp-uml-roles-panel {
+  margin-top: 10px;
+  padding-top: 10px;
 }

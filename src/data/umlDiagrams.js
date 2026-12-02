@@ -208,7 +208,7 @@ export const UML_DIAGRAMS = {
     buildChart: (isLight) => {
       const p = palette(isLight)
       return `classDiagram
-    direction TB
+    direction LR
 
     class Client
 
@@ -219,17 +219,17 @@ export const UML_DIAGRAMS = {
 
     class ConcretePrototype {
         -field1
-        +ConcretePrototype(ConcretePrototype prototype)
+        +ConcretePrototype(prototype)
         +clone() Prototype
     }
 
     class SubclassPrototype {
         -field2
-        +SubclassPrototype(SubclassPrototype prototype)
+        +SubclassPrototype(prototype)
         +clone() Prototype
     }
 
-    Client ..> Prototype : memanggil clone()
+    Client ..> Prototype : clone()
     Prototype <|.. ConcretePrototype
     ConcretePrototype <|-- SubclassPrototype
 
@@ -588,17 +588,16 @@ export const UML_DIAGRAMS = {
     buildChart: (isLight) => {
       const p = palette(isLight)
       return `classDiagram
-    direction TB
+    direction LR
 
     class CanvasDuplicator {
         <<Client>>
-        +duplikatSemua(List~Shape~ daftar) List~Shape~
+        +duplikatSemua(daftar) List~Shape~
     }
 
     class Shape {
         <<Prototype - abstract>>
-        +int x
-        +int y
+        +int x, y
         +String color
         +Shape(Shape target)
         +clone()* Shape
@@ -613,13 +612,12 @@ export const UML_DIAGRAMS = {
 
     class Rectangle {
         <<Concrete Prototype>>
-        +int width
-        +int height
+        +int width, height
         +Rectangle(Rectangle target)
         +clone() Shape
     }
 
-    CanvasDuplicator ..> Shape : memanggil clone()
+    CanvasDuplicator ..> Shape : clone()
     Shape <|-- Circle
     Shape <|-- Rectangle
 

@@ -44,19 +44,30 @@ export default function MermaidDiagram({ diagram = 'factory-method' }) {
             background: 'transparent',
             primaryColor: isLight ? '#eff6ff' : '#13233f',
             primaryTextColor: isLight ? '#0f172a' : '#f8fafc',
+            secondaryTextColor: isLight ? '#0f172a' : '#f8fafc',
+            tertiaryTextColor: isLight ? '#1e293b' : '#e2e8f0',
+            labelTextColor: isLight ? '#1e293b' : '#e2e8f0',
             primaryBorderColor: isLight ? '#3b82f6' : '#3b82f6',
             lineColor: isLight ? '#475569' : '#94a3b8',
             textColor: isLight ? '#0f172a' : '#e2e8f0',
             mainBkg: isLight ? '#ffffff' : '#0f1624',
             nodeBorder: isLight ? '#94a3b8' : '#475569',
             clusterBkg: isLight ? '#f8fafc' : '#0b0f17',
-            edgeLabelBackground: isLight ? '#f8fafc' : '#0f1624',
+            tertiaryColor: isLight ? '#f8fafc' : '#0b0f17',
+            edgeLabelBackground: isLight ? '#f8fafc' : '#0b0f17',
             classText: isLight ? '#0f172a' : '#f8fafc',
-            fontSize: '13px',
+            fontSize: '12px',
+          },
+          flowchart: {
+            nodeSpacing: 26,
+            rankSpacing: 34,
+            diagramPadding: 8,
           },
           class: {
-            useMaxWidth: true,
-            padding: 14,
+            useMaxWidth: false,
+            padding: 8,
+            nodeSpacing: 26,
+            rankSpacing: 34,
           },
         })
 
@@ -68,9 +79,23 @@ export default function MermaidDiagram({ diagram = 'factory-method' }) {
           containerRef.current.innerHTML = svg
           const svgEl = containerRef.current.querySelector('svg')
           if (svgEl) {
-            svgEl.style.maxWidth = '100%'
-            svgEl.style.height = 'auto'
             svgEl.removeAttribute('height')
+            svgEl.removeAttribute('width')
+            svgEl.style.width = 'auto'
+            svgEl.style.height = 'auto'
+            svgEl.style.maxWidth = '100%'
+            svgEl.style.maxHeight = 'clamp(240px, 50vh, 430px)'
+
+            svgEl.querySelectorAll('.edgeLabel foreignObject').forEach((fo) => {
+              fo.style.overflow = 'visible'
+            })
+            svgEl
+              .querySelectorAll('.edgeLabel span, .edgeLabel p, .edgeLabel div, .edgeLabel text, .edgeLabel tspan')
+              .forEach((el) => {
+                el.style.color = isLight ? '#334155' : '#e2e8f0'
+                el.style.fill = isLight ? '#334155' : '#e2e8f0'
+                el.style.backgroundColor = 'transparent'
+              })
           }
         }
       } catch (err) {
