@@ -70,7 +70,7 @@ export const prototypeDoc = {
           type: 'callout',
           calloutType: 'definisi',
           title: 'DEFINISI',
-          text: `**Prototype** (dikenal juga sebagai **Clone**) adalah creational design pattern (Gang of Four) yang memungkinkan penyalinan objek yang sudah ada tanpa membuat kode bergantung pada class konkret dari objek tersebut.`,
+          text: `**Prototype** (dikenal juga sebagai **Clone**) adalah pola desain kreasi objek (*creational design pattern*) yang memungkinkan penyalinan objek yang sudah ada tanpa membuat kode bergantung pada class konkret dari objek tersebut.`,
         },
         {
           type: 'text',
@@ -371,7 +371,7 @@ class Circle extends Shape {
           type: 'callout',
           calloutType: 'definisi',
           title: 'DEFINISI',
-          text: `**Prototype** adalah creational design pattern (Gang of Four) yang memungkinkan kamu menyalin objek yang sudah ada tanpa membuat kodemu bergantung pada class konkret dari objek tersebut.`,
+          text: `**Prototype** adalah pola desain kreasi objek (*creational design pattern*) yang memungkinkan kamu menyalin objek yang sudah ada tanpa membuat kodemu bergantung pada class konkret dari objek tersebut.`,
         },
         {
           type: 'text',

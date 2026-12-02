@@ -381,7 +381,7 @@ export const abstractFactoryDoc = {
           type: 'callout',
           calloutType: 'definisi',
           title: 'DEFINISI',
-          text: `**Abstract Factory** adalah creational design pattern (Gang of Four) yang menyediakan sebuah interface untuk membuat satu keluarga objek yang saling terkait atau bergantung, tanpa menyebut class konkretnya.`,
+          text: `**Abstract Factory** adalah pola desain kreasi objek (*creational design pattern*) yang menyediakan sebuah interface untuk membuat satu keluarga objek yang saling terkait atau bergantung, tanpa menyebut class konkretnya.`,
         },
         {
           type: 'text',
@@ -778,7 +778,7 @@ class MySqlFactory implements DatabaseFactory {
         },
         {
           type: 'text',
-          text: `Abstract Factory termasuk *creational pattern* dari buku Gang of Four, sama seperti Factory Method. Kata **"abstract"** merujuk pada factory-nya yang berupa interface (atau abstract class), bukan pada cara kerjanya. Setiap method pembuat di dalamnya, seperti \`createConnection()\`, pada dasarnya adalah sebuah factory method, sehingga Abstract Factory sering dipahami sebagai **sekumpulan factory method yang dikelompokkan per keluarga**.`,
+          text: `Abstract Factory termasuk *creational pattern* (pola yang berfokus pada cara objek dibuat), sama seperti Factory Method. Kata **"abstract"** merujuk pada factory-nya yang berupa interface (atau abstract class), bukan pada cara kerjanya. Setiap method pembuat di dalamnya, seperti \`createConnection()\`, pada dasarnya adalah sebuah factory method, sehingga Abstract Factory sering dipahami sebagai **sekumpulan factory method yang dikelompokkan per keluarga**.`,
         },
         {
           type: 'text',
@@ -1743,7 +1743,7 @@ Kotak centang gelap`,
       blocks: [
         {
           type: 'text',
-          text: `- Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley. Buku Gang of Four, sumber asli pola ini.\n- Freeman, E., & Robson, E. *Head First Design Patterns*. O’Reilly. Penjelasan bergambar yang ramah untuk pemula.\n- Refactoring.Guru, halaman *"Abstract Factory"*: https://refactoring.guru/design-patterns/abstract-factory`,
+          text: `- Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley. Buku referensi klasik yang memperkenalkan pola ini.\n- Freeman, E., & Robson, E. *Head First Design Patterns*. O’Reilly. Penjelasan bergambar yang ramah untuk pemula.\n- Refactoring.Guru, halaman *"Abstract Factory"*: https://refactoring.guru/design-patterns/abstract-factory`,
         },
       ],
     },

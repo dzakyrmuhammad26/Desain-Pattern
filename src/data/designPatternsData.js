@@ -7,7 +7,7 @@ export const introDoc = {
   category: 'Pengantar Modul • OOP & Java',
   title: 'Pengenalan Design Pattern',
   subtitle:
-    'Memahami apa itu Design Pattern, tiga kategori Gang of Four (GoF), prasyarat OOP Java, dan cara belajar menggunakan alur sebab-akibat di modul ini.',
+    'Memahami apa itu Design Pattern, tiga kategori utamanya, prasyarat OOP Java, dan cara belajar menggunakan alur sebab-akibat di modul ini.',
   sections: [
     {
       id: 'apa-itu-pattern',
@@ -25,7 +25,7 @@ export const introDoc = {
         },
         {
           type: 'text',
-          text: `Kelompok klasifikasi paling populer berasal dari buku klasik **Gang of Four (GoF)** (*Design Patterns: Elements of Reusable Object-Oriented Software*) yang membagi 23 pola desain ke dalam tiga keluarga besar:`,
+          text: `Secara umum, design pattern dikelompokkan ke dalam **tiga kategori utama** sesuai masalah yang ditangani:`,
         },
         {
           type: 'table',
@@ -158,7 +158,7 @@ java TanpaFactoryApp`,
           type: 'callout',
           calloutType: 'definisi',
           title: 'DEFINISI',
-          text: `**Factory Method** adalah creational design pattern (Gang of Four) yang mendefinisikan sebuah method di superclass untuk membuat objek, sementara subclass yang menentukan objek konkret apa yang akan dibuat.`,
+          text: `**Factory Method** adalah pola desain kreasi objek (*creational design pattern*) yang mendefinisikan sebuah method di superclass untuk membuat objek, sementara subclass yang menentukan objek konkret apa yang akan dibuat.`,
         },
         {
           type: 'text',
@@ -458,7 +458,7 @@ service.kirim("EMAL", "Halo, pesanan Anda sedang diproses!");   // salah ketik, 
         },
         {
           type: 'text',
-          text: `Method pembuat objek itu disebut *factory method*. Ia adalah sebuah **method**, bukan sebuah class; kata *"factory"* hanya menandakan tugasnya memproduksi objek. Factory Method termasuk *design pattern*, yaitu solusi umum untuk masalah desain yang sering berulang, dan lebih tepatnya *creational pattern*, kelompok pola dari buku Gang of Four yang berfokus pada cara objek dibuat.`,
+          text: `Method pembuat objek itu disebut *factory method*. Ia adalah sebuah **method**, bukan sebuah class; kata *"factory"* hanya menandakan tugasnya memproduksi objek. Factory Method termasuk *creational pattern*, yaitu kelompok pola desain yang berfokus pada cara objek dibuat.`,
         },
         {
           type: 'text',
@@ -1293,7 +1293,7 @@ Bayar via e-wallet sebesar Rp75000`,
         },
         {
           type: 'text',
-          text: `- **Contoh di Java Standard Library**: \`Calendar.getInstance()\`, \`NumberFormat.getInstance()\`, dan \`Collection.iterator()\` menggunakan prinsip pemisahan pembuatan objek di balik abstraksi.\n- **Buku Rujukan Utama**: *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson, Vlissides — Gang of Four), bab *Factory Method*.\n- **Pola Terkait Berikutnya**: Bandingkan *Factory Method* (membuat **satu** jenis produk lewat inheritance) dengan **Abstract Factory** (membuat **keluarga** produk yang saling berkaitan) dan **Template Method** (ketika alur tetap memanggil langkah-langkah abstrak yang bukan pembuat objek).`,
+          text: `- **Contoh di Java Standard Library**: \`Calendar.getInstance()\`, \`NumberFormat.getInstance()\`, dan \`Collection.iterator()\` menggunakan prinsip pemisahan pembuatan objek di balik abstraksi.\n- **Buku Rujukan Utama**: *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson, & Vlissides, 1994), bab *Factory Method*.\n- **Pola Terkait Berikutnya**: Bandingkan *Factory Method* (membuat **satu** jenis produk lewat inheritance) dengan **Abstract Factory** (membuat **keluarga** produk yang saling berkaitan) dan **Template Method** (ketika alur tetap memanggil langkah-langkah abstrak yang bukan pembuat objek).`,
         },
       ],
     },

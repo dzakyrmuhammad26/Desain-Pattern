@@ -98,7 +98,7 @@ export const builderDoc = {
           type: 'callout',
           calloutType: 'definisi',
           title: 'DEFINISI',
-          text: `**Builder** adalah creational design pattern (Gang of Four) yang memisahkan proses konstruksi suatu objek kompleks dari representasinya, sehingga langkah perakitan yang sama dapat menghasilkan representasi objek yang berbeda.`,
+          text: `**Builder** adalah pola desain kreasi objek (*creational design pattern*) yang memisahkan proses konstruksi suatu objek kompleks dari representasinya, sehingga langkah perakitan yang sama dapat menghasilkan representasi objek yang berbeda.`,
         },
         {
           type: 'text',
@@ -360,7 +360,7 @@ class Director {
           type: 'callout',
           calloutType: 'definisi',
           title: 'DEFINISI',
-          text: `**Builder** adalah creational design pattern (Gang of Four) yang memisahkan konstruksi suatu objek kompleks dari representasinya, sehingga proses konstruksi yang sama dapat menghasilkan representasi yang berbeda.`,
+          text: `**Builder** adalah pola desain kreasi objek (*creational design pattern*) yang memisahkan konstruksi suatu objek kompleks dari representasinya, sehingga proses konstruksi yang sama dapat menghasilkan representasi yang berbeda.`,
         },
         {
           type: 'text',
