@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import mermaid from 'mermaid'
+import FormattedText from './FormattedText'
 import { UML_DIAGRAMS } from '../data/umlDiagrams'
 
 export default function MermaidDiagram({ diagram = 'factory-method' }) {
@@ -85,12 +86,13 @@ export default function MermaidDiagram({ diagram = 'factory-method' }) {
     }
   }, [diagram, isLight, reactId, spec])
 
-  const activeRole = spec.roles[selectedRoleIdx] || spec.roles[0]
+  const roles = spec.roles || []
+  const activeRole = roles[selectedRoleIdx] || roles[0] || null
 
   return (
-    <div className="dp-uml-wrapper">
+    <figure className="dp-uml-wrapper">
       <div className="dp-uml-toolbar">
-        <span className="dp-uml-hint">Diagram Kelas UML (otomatis menyesuaikan tema gelap/terang)</span>
+        <span className="dp-uml-title">{spec.title || 'Diagram Kelas'}</span>
         <div className="dp-uml-side-pills">
           {spec.pills.map((pill) => (
             <span
@@ -111,18 +113,9 @@ export default function MermaidDiagram({ diagram = 'factory-method' }) {
         )}
       </div>
 
-      {spec.legend && spec.legend.length > 0 && (
-        <div className="dp-uml-legend">
-          {spec.legend.map((item, idx) => (
-            <span key={item}>
-              {idx > 0 && <span style={{ marginRight: '8px' }}>•</span>}
-              {item}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="dp-uml-caption">{spec.caption}</div>
+      <figcaption className="dp-uml-caption">
+        <strong>{spec.captionNumber}</strong> <FormattedText text={spec.captionText} />
+      </figcaption>
 
       {spec.roles && spec.roles.length > 0 && (
         <div className="dp-uml-roles-panel">
@@ -152,6 +145,6 @@ export default function MermaidDiagram({ diagram = 'factory-method' }) {
           )}
         </div>
       )}
-    </div>
+    </figure>
   )
 }

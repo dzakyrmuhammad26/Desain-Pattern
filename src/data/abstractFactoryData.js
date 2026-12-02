@@ -363,9 +363,58 @@ export const abstractFactoryDoc = {
       ],
     },
     {
+      id: 'af-pengertian-struktur',
+      navLabel: '1. Pengertian, Struktur & Kapan Digunakan',
+      title: '1. Pengertian, Struktur, dan Kapan Digunakan',
+      subsections: [
+        { id: 'af-definisi-awal', title: 'Definisi' },
+        { id: 'af-struktur-umum', title: 'Gambar Struktur Umum' },
+        { id: 'af-kapan-digunakan', title: 'Kapan Digunakan' },
+      ],
+      blocks: [
+        {
+          type: 'heading',
+          id: 'af-definisi-awal',
+          text: 'Definisi',
+        },
+        {
+          type: 'callout',
+          calloutType: 'definisi',
+          title: 'DEFINISI',
+          text: `**Abstract Factory** adalah creational design pattern (Gang of Four) yang menyediakan sebuah interface untuk membuat satu keluarga objek yang saling terkait atau bergantung, tanpa menyebut class konkretnya.`,
+        },
+        {
+          type: 'text',
+          text: `Jika Factory Method berfokus memproduksi **satu** jenis objek, Abstract Factory mengelompokkan beberapa *factory method* dalam satu kontrak agar objek-objek yang keluar dari satu factory dijamin selalu berasal dari keluarga yang serasi.`,
+        },
+        {
+          type: 'heading',
+          id: 'af-struktur-umum',
+          text: 'Gambar Struktur Umum',
+        },
+        {
+          type: 'text',
+          text: `Berikut peta hubungan antar-peran pada pola Abstract Factory sebelum masuk ke studi kasus Java:`,
+        },
+        {
+          type: 'uml',
+          diagram: 'abstract-factory-generic',
+        },
+        {
+          type: 'heading',
+          id: 'af-kapan-digunakan',
+          text: 'Kapan Digunakan',
+        },
+        {
+          type: 'text',
+          text: `- Ketika program perlu bekerja dengan **beberapa keluarga produk terkait** (misalnya koneksi + perintah + transaksi untuk berbagai basis data, atau tema Light + Dark untuk tombol dan checkbox).\n- Ketika produk dalam satu keluarga **wajib cocok satu sama lain** dan tidak boleh tertukar antar-keluarga.\n- Ketika keluarga produk baru sering bertambah, sementara jenis produknya relatif tetap.`,
+        },
+      ],
+    },
+    {
       id: 'af-latar-belakang',
-      navLabel: '1. Latar Belakang Masalah',
-      title: '1. Latar Belakang Masalah',
+      navLabel: '2. Latar Belakang Masalah',
+      title: '2. Latar Belakang Masalah',
       blocks: [
         {
           type: 'text',
@@ -523,8 +572,8 @@ if (db.equals("MYSQL")) {
     },
     {
       id: 'af-masalah-kode',
-      navLabel: '2. Masalah pada Kode Tersebut',
-      title: '2. Masalah pada Kode Tersebut',
+      navLabel: '3. Masalah pada Kode Tersebut',
+      title: '3. Masalah pada Kode Tersebut',
       blocks: [
         {
           type: 'text',
@@ -656,8 +705,8 @@ Exception in thread "main" java.lang.IllegalArgumentException: Koneksi tidak coc
     },
     {
       id: 'af-alasan-pattern',
-      navLabel: '3. Alasan Abstract Factory Digunakan',
-      title: '3. Alasan Abstract Factory Digunakan',
+      navLabel: '4. Alasan Abstract Factory Digunakan',
+      title: '4. Alasan Abstract Factory Digunakan',
       blocks: [
         {
           type: 'text',
@@ -697,7 +746,7 @@ CommandCreator perintah = new PostgresCommandCreator();  // pasangan salah`,
         },
         {
           type: 'text',
-          text: `Ketiga langkah itu menghasilkan bentuk berikut. Kodenya dibahas lengkap di bagian 4 dan 5.`,
+          text: `Ketiga langkah itu menghasilkan bentuk berikut. Kodenya dibahas lengkap di bagian 5 dan 6.`,
         },
         {
           type: 'code',
@@ -739,12 +788,12 @@ class MySqlFactory implements DatabaseFactory {
     },
     {
       id: 'af-implementasi',
-      navLabel: '4. Implementasi Abstract Factory',
-      title: '4. Implementasi Abstract Factory',
+      navLabel: '5. Implementasi Abstract Factory',
+      title: '5. Implementasi Abstract Factory',
       blocks: [
         {
           type: 'text',
-          text: `Studi kasusnya sama dan hasil yang dicetak juga sama. Yang berubah hanya cara koneksi dan perintah dibuat. Komentar di dalam kode menandai peran setiap class; penjelasannya ada di bagian 5.`,
+          text: `Studi kasusnya sama dan hasil yang dicetak juga sama. Yang berubah hanya cara koneksi dan perintah dibuat. Komentar di dalam kode menandai peran setiap class; penjelasannya ada di bagian 6.`,
         },
         {
           type: 'code',
@@ -878,19 +927,19 @@ Pesanan tersimpan.`,
     },
     {
       id: 'af-penjelasan-kode',
-      navLabel: '5. Penjelasan Kode',
-      title: '5. Penjelasan Kode',
+      navLabel: '6. Penjelasan Kode',
+      title: '6. Penjelasan Kode',
       subsections: [
-        { id: 'af-sub-peran', title: '5.1 Pembagian peran' },
-        { id: 'af-sub-berjalan', title: '5.2 Yang terjadi saat program berjalan' },
-        { id: 'af-sub-perbedaan', title: '5.3 Perbedaannya dengan versi tanpa Abstract Factory' },
-        { id: 'af-sub-harga-batasan', title: '5.4 Harga yang dibayar dan batasannya' },
+        { id: 'af-sub-peran', title: '6.1 Pembagian peran' },
+        { id: 'af-sub-berjalan', title: '6.2 Yang terjadi saat program berjalan' },
+        { id: 'af-sub-perbedaan', title: '6.3 Perbedaannya dengan versi tanpa Abstract Factory' },
+        { id: 'af-sub-harga-batasan', title: '6.4 Harga yang dibayar dan batasannya' },
       ],
       blocks: [
         {
           type: 'heading',
           id: 'af-sub-peran',
-          text: '5.1 Pembagian peran',
+          text: '6.1 Pembagian peran',
         },
         {
           type: 'text',
@@ -1042,7 +1091,7 @@ class PostgresFactory implements DatabaseFactory {
         {
           type: 'heading',
           id: 'af-sub-berjalan',
-          text: '5.2 Yang terjadi saat program berjalan',
+          text: '6.2 Yang terjadi saat program berjalan',
         },
         {
           type: 'text',
@@ -1117,7 +1166,7 @@ repo.simpan("INSERT INTO pesanan VALUES (2, 'Tas')");`,
         {
           type: 'heading',
           id: 'af-sub-perbedaan',
-          text: '5.3 Perbedaannya dengan versi tanpa Abstract Factory',
+          text: '6.3 Perbedaannya dengan versi tanpa Abstract Factory',
         },
         {
           type: 'text',
@@ -1263,7 +1312,7 @@ DbCommand cmd = factory.createCommand();`,
         {
           type: 'heading',
           id: 'af-sub-harga-batasan',
-          text: '5.4 Harga yang dibayar dan batasannya',
+          text: '6.4 Harga yang dibayar dan batasannya',
         },
         {
           type: 'text',
@@ -1327,8 +1376,8 @@ repo = new OrderRepository(new PostgresFactory());`,
     },
     {
       id: 'af-latihan',
-      navLabel: '6. Latihan',
-      title: '6. Latihan',
+      navLabel: '7. Latihan',
+      title: '7. Latihan',
       blocks: [
         {
           type: 'text',

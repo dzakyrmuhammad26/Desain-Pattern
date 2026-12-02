@@ -1,23 +1,259 @@
-export const UML_DIAGRAMS = {
-  'factory-method': {
-    pills: [
-      { label: 'Biru = Sisi Creator', variant: 'creator' },
-      { label: 'Hijau = Sisi Product', variant: 'product' },
-    ],
-    caption: 'Gambar 1. Struktur Kode 2. Biru untuk sisi Creator, hijau untuk sisi Product.',
-    legend: [
-      'garis tegas + segitiga kosong = extends',
-      'garis putus + segitiga kosong = implements',
-      'garis putus + panah = memakai / membuat',
-    ],
-    buildChart: (isLight) => {
-      const creatorStyle = isLight
-        ? 'fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e293b'
-        : 'fill:#13233f,stroke:#3b82f6,stroke-width:2px,color:#f8fafc'
-      const productStyle = isLight
-        ? 'fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#1e293b'
-        : 'fill:#0e2922,stroke:#10b981,stroke-width:2px,color:#f8fafc'
+const palette = (isLight) => ({
+  neutral: isLight
+    ? 'fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a'
+    : 'fill:#111a2b,stroke:#64748b,stroke-width:2px,color:#f8fafc',
+  blue: isLight
+    ? 'fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e293b'
+    : 'fill:#13233f,stroke:#3b82f6,stroke-width:2px,color:#f8fafc',
+  green: isLight
+    ? 'fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#1e293b'
+    : 'fill:#0e2922,stroke:#10b981,stroke-width:2px,color:#f8fafc',
+})
 
+export const UML_DIAGRAMS = {
+  // =========================================================================
+  // STRUKTUR UMUM (Bagian 1)
+  // =========================================================================
+  'factory-method-generic': {
+    title: 'Struktur Umum Factory Method',
+    pills: [
+      { label: 'Biru = Creator', variant: 'creator' },
+      { label: 'Hijau = Product', variant: 'product' },
+    ],
+    captionNumber: 'Gambar 1.',
+    captionText:
+      'Struktur umum pola Factory Method. `ConcreteCreator` mewarisi `Creator` untuk meng-override `factoryMethod()`, sedangkan `ConcreteProduct` mengimplementasikan kontrak `Product`.',
+    buildChart: (isLight) => {
+      const p = palette(isLight)
+      return `classDiagram
+    direction TB
+
+    class Creator {
+        <<abstract>>
+        +factoryMethod()* Product
+        +someOperation()
+    }
+
+    class ConcreteCreator {
+        +factoryMethod() Product
+    }
+
+    class Product {
+        <<interface>>
+        +doStuff()
+    }
+
+    class ConcreteProduct {
+        +doStuff()
+    }
+
+    Creator ..> Product : memakai
+    Creator <|-- ConcreteCreator
+    Product <|.. ConcreteProduct
+    ConcreteCreator ..> ConcreteProduct : membuat
+
+    style Creator ${p.blue}
+    style ConcreteCreator ${p.blue}
+    style Product ${p.green}
+    style ConcreteProduct ${p.green}`
+    },
+  },
+
+  'abstract-factory-generic': {
+    title: 'Struktur Umum Abstract Factory',
+    pills: [
+      { label: 'Biru = Keluarga 1', variant: 'creator' },
+      { label: 'Hijau = Keluarga 2', variant: 'product' },
+    ],
+    captionNumber: 'Gambar 1.',
+    captionText:
+      'Struktur umum pola Abstract Factory. `Client` hanya bergantung pada interface abstrak, sedangkan setiap `ConcreteFactory` membuat satu keluarga `ProductA` dan `ProductB` yang berpasangan.',
+    buildChart: (isLight) => {
+      const p = palette(isLight)
+      return `classDiagram
+    direction TB
+
+    class Client
+
+    class AbstractFactory {
+        <<interface>>
+        +createProductA() AbstractProductA
+        +createProductB() AbstractProductB
+    }
+
+    class AbstractProductA {
+        <<interface>>
+    }
+
+    class AbstractProductB {
+        <<interface>>
+    }
+
+    class ConcreteFactory1 {
+        +createProductA() AbstractProductA
+        +createProductB() AbstractProductB
+    }
+
+    class ConcreteProductA1
+    class ConcreteProductB1
+
+    class ConcreteFactory2 {
+        +createProductA() AbstractProductA
+        +createProductB() AbstractProductB
+    }
+
+    class ConcreteProductA2
+    class ConcreteProductB2
+
+    Client ..> AbstractFactory : memakai
+    Client ..> AbstractProductA : memakai
+    Client ..> AbstractProductB : memakai
+
+    AbstractFactory <|.. ConcreteFactory1
+    AbstractFactory <|.. ConcreteFactory2
+    AbstractProductA <|.. ConcreteProductA1
+    AbstractProductA <|.. ConcreteProductA2
+    AbstractProductB <|.. ConcreteProductB1
+    AbstractProductB <|.. ConcreteProductB2
+
+    ConcreteFactory1 ..> ConcreteProductA1 : membuat
+    ConcreteFactory1 ..> ConcreteProductB1 : membuat
+    ConcreteFactory2 ..> ConcreteProductA2 : membuat
+    ConcreteFactory2 ..> ConcreteProductB2 : membuat
+
+    style Client ${p.neutral}
+    style AbstractFactory ${p.neutral}
+    style AbstractProductA ${p.neutral}
+    style AbstractProductB ${p.neutral}
+    style ConcreteFactory1 ${p.blue}
+    style ConcreteProductA1 ${p.blue}
+    style ConcreteProductB1 ${p.blue}
+    style ConcreteFactory2 ${p.green}
+    style ConcreteProductA2 ${p.green}
+    style ConcreteProductB2 ${p.green}`
+    },
+  },
+
+  'builder-generic': {
+    title: 'Struktur Umum Builder',
+    pills: [
+      { label: 'Biru = Director & Builder', variant: 'creator' },
+      { label: 'Hijau = Product', variant: 'product' },
+    ],
+    captionNumber: 'Gambar 1.',
+    captionText:
+      'Struktur umum pola Builder. `Director` mengatur urutan langkah perakitan melalui interface `Builder`, lalu setiap `ConcreteBuilder` membangun representasi hasil akhirnya masing-masing (`Product1` atau `Product2`).',
+    buildChart: (isLight) => {
+      const p = palette(isLight)
+      return `classDiagram
+    direction TB
+
+    class Client
+
+    class Director {
+        -Builder builder
+        +changeBuilder(Builder b)
+        +make(String type)
+    }
+
+    class Builder {
+        <<interface>>
+        +reset()
+        +buildStepA()
+        +buildStepB()
+        +buildStepZ()
+    }
+
+    class ConcreteBuilder1 {
+        -Product1 result
+        +getResult() Product1
+    }
+
+    class ConcreteBuilder2 {
+        -Product2 result
+        +getResult() Product2
+    }
+
+    class Product1
+    class Product2
+
+    Client ..> Director
+    Client ..> ConcreteBuilder1
+    Client ..> ConcreteBuilder2
+    Director o-- Builder : mengatur urutan
+    Builder <|.. ConcreteBuilder1
+    Builder <|.. ConcreteBuilder2
+    ConcreteBuilder1 ..> Product1 : menghasilkan
+    ConcreteBuilder2 ..> Product2 : menghasilkan
+
+    style Client ${p.neutral}
+    style Director ${p.blue}
+    style Builder ${p.blue}
+    style ConcreteBuilder1 ${p.blue}
+    style ConcreteBuilder2 ${p.blue}
+    style Product1 ${p.green}
+    style Product2 ${p.green}`
+    },
+  },
+
+  'prototype-generic': {
+    title: 'Struktur Umum Prototype',
+    pills: [
+      { label: 'Biru = Prototype', variant: 'creator' },
+      { label: 'Hijau = Concrete Prototype', variant: 'product' },
+    ],
+    captionNumber: 'Gambar 1.',
+    captionText:
+      'Struktur umum pola Prototype. `Client` menggandakan objek melalui method `clone()` pada `Prototype`, sementara tiap class turunan menyalin field miliknya menggunakan copy constructor.',
+    buildChart: (isLight) => {
+      const p = palette(isLight)
+      return `classDiagram
+    direction TB
+
+    class Client
+
+    class Prototype {
+        <<interface>>
+        +clone()* Prototype
+    }
+
+    class ConcretePrototype {
+        -field1
+        +ConcretePrototype(ConcretePrototype prototype)
+        +clone() Prototype
+    }
+
+    class SubclassPrototype {
+        -field2
+        +SubclassPrototype(SubclassPrototype prototype)
+        +clone() Prototype
+    }
+
+    Client ..> Prototype : memanggil clone()
+    Prototype <|.. ConcretePrototype
+    ConcretePrototype <|-- SubclassPrototype
+
+    style Client ${p.neutral}
+    style Prototype ${p.blue}
+    style ConcretePrototype ${p.green}
+    style SubclassPrototype ${p.green}`
+    },
+  },
+
+  // =========================================================================
+  // STRUKTUR STUDI KASUS (Bagian 6.1)
+  // =========================================================================
+  'factory-method': {
+    title: 'Struktur Program DenganFactoryApp.java',
+    pills: [
+      { label: 'Biru = Creator', variant: 'creator' },
+      { label: 'Hijau = Product', variant: 'product' },
+    ],
+    captionNumber: 'Gambar 2.',
+    captionText:
+      'Penerapan Factory Method pada layanan notifikasi. `NotificationService` cukup bergantung pada `Notification`, sementara pembuatan objek konkret ditangani oleh `EmailService` dan `SmsService`.',
+    buildChart: (isLight) => {
+      const p = palette(isLight)
       return `classDiagram
     direction TB
 
@@ -60,12 +296,12 @@ export const UML_DIAGRAMS = {
     EmailService ..> EmailNotification : membuat
     SmsService ..> SmsNotification : membuat
 
-    style NotificationService ${creatorStyle}
-    style EmailService ${creatorStyle}
-    style SmsService ${creatorStyle}
-    style Notification ${productStyle}
-    style EmailNotification ${productStyle}
-    style SmsNotification ${productStyle}`
+    style NotificationService ${p.blue}
+    style EmailService ${p.blue}
+    style SmsService ${p.blue}
+    style Notification ${p.green}
+    style EmailNotification ${p.green}
+    style SmsNotification ${p.green}`
     },
     roles: [
       {
@@ -93,34 +329,22 @@ export const UML_DIAGRAMS = {
         name: 'EmailNotification / SmsNotification',
         badge: 'Concrete Product',
         variant: 'product',
-        description:
-          'Implementasi nyata dari Product untuk masing-masing saluran pengiriman pesan.',
+        description: 'Implementasi nyata dari Product untuk masing-masing saluran pengiriman pesan.',
       },
     ],
   },
 
   'abstract-factory': {
+    title: 'Struktur Program DenganAbstractFactoryApp.java',
     pills: [
       { label: 'Biru = Keluarga MySQL', variant: 'creator' },
       { label: 'Hijau = Keluarga PostgreSQL', variant: 'product' },
     ],
-    caption:
-      'Gambar 1. Struktur Kode 2. Factory di sisi kiri membuat satu keluarga produk (Koneksi & Perintah) yang serasi.',
-    legend: [
-      'garis putus + segitiga kosong = implements',
-      'garis putus + panah = memakai / membuat',
-    ],
+    captionNumber: 'Gambar 2.',
+    captionText:
+      'Penerapan Abstract Factory pada penyimpanan pesanan. `OrderRepository` memakai `DatabaseFactory` tanpa mengenal class konkretnya, sementara `MySqlFactory` (biru) dan `PostgresFactory` (hijau) memastikan koneksi dan perintah berasal dari keluarga yang sama.',
     buildChart: (isLight) => {
-      const neutralStyle = isLight
-        ? 'fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a'
-        : 'fill:#111a2b,stroke:#64748b,stroke-width:2px,color:#f8fafc'
-      const mysqlStyle = isLight
-        ? 'fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e293b'
-        : 'fill:#13233f,stroke:#3b82f6,stroke-width:2px,color:#f8fafc'
-      const postgresStyle = isLight
-        ? 'fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#1e293b'
-        : 'fill:#0e2922,stroke:#10b981,stroke-width:2px,color:#f8fafc'
-
+      const p = palette(isLight)
       return `classDiagram
     direction TB
 
@@ -194,16 +418,16 @@ export const UML_DIAGRAMS = {
     PostgresFactory ..> PostgresConnection : membuat
     PostgresFactory ..> PostgresCommand : membuat
 
-    style OrderRepository ${neutralStyle}
-    style DatabaseFactory ${neutralStyle}
-    style DbConnection ${neutralStyle}
-    style DbCommand ${neutralStyle}
-    style MySqlFactory ${mysqlStyle}
-    style MySqlConnection ${mysqlStyle}
-    style MySqlCommand ${mysqlStyle}
-    style PostgresFactory ${postgresStyle}
-    style PostgresConnection ${postgresStyle}
-    style PostgresCommand ${postgresStyle}`
+    style OrderRepository ${p.neutral}
+    style DatabaseFactory ${p.neutral}
+    style DbConnection ${p.neutral}
+    style DbCommand ${p.neutral}
+    style MySqlFactory ${p.blue}
+    style MySqlConnection ${p.blue}
+    style MySqlCommand ${p.blue}
+    style PostgresFactory ${p.green}
+    style PostgresConnection ${p.green}
+    style PostgresCommand ${p.green}`
     },
     roles: [
       {
@@ -238,34 +462,22 @@ export const UML_DIAGRAMS = {
         name: 'PostgresFactory & Keluarga PostgreSQL',
         badge: 'Keluarga PostgreSQL',
         variant: 'product',
-        description:
-          'PostgresFactory selalu mengembalikan pasangan PostgresConnection dan PostgresCommand.',
+        description: 'PostgresFactory selalu mengembalikan pasangan PostgresConnection dan PostgresCommand.',
       },
     ],
   },
 
   builder: {
+    title: 'Struktur Program DenganBuilderApp.java',
     pills: [
       { label: 'Biru = Director & Builder', variant: 'creator' },
       { label: 'Hijau = Product', variant: 'product' },
     ],
-    caption: 'Gambar 1. Struktur Kode 2. Proses perakitan yang sama dari Director dapat menghasilkan Car maupun Manual.',
-    legend: [
-      'belah ketupat = menyimpan referensi Builder',
-      'garis putus + segitiga kosong = implements',
-      'garis putus + panah = menghasilkan',
-    ],
+    captionNumber: 'Gambar 2.',
+    captionText:
+      'Penerapan Builder pada perakitan mobil. `Director` menjalankan urutan langkah konstruksi yang sama pada `CarBuilder` untuk menghasilkan objek `Car` dan pada `CarManualBuilder` untuk menghasilkan `Manual`.',
     buildChart: (isLight) => {
-      const neutralStyle = isLight
-        ? 'fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a'
-        : 'fill:#111a2b,stroke:#64748b,stroke-width:2px,color:#f8fafc'
-      const builderStyle = isLight
-        ? 'fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e293b'
-        : 'fill:#13233f,stroke:#3b82f6,stroke-width:2px,color:#f8fafc'
-      const productStyle = isLight
-        ? 'fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#1e293b'
-        : 'fill:#0e2922,stroke:#10b981,stroke-width:2px,color:#f8fafc'
-
+      const p = palette(isLight)
       return `classDiagram
     direction TB
 
@@ -317,13 +529,13 @@ export const UML_DIAGRAMS = {
     CarBuilder ..> Car : menghasilkan
     CarManualBuilder ..> Manual : menghasilkan
 
-    style Client ${neutralStyle}
-    style Director ${builderStyle}
-    style Builder ${builderStyle}
-    style CarBuilder ${builderStyle}
-    style CarManualBuilder ${builderStyle}
-    style Car ${productStyle}
-    style Manual ${productStyle}`
+    style Client ${p.neutral}
+    style Director ${p.blue}
+    style Builder ${p.blue}
+    style CarBuilder ${p.blue}
+    style CarManualBuilder ${p.blue}
+    style Car ${p.green}
+    style Manual ${p.green}`
     },
     roles: [
       {
@@ -365,26 +577,16 @@ export const UML_DIAGRAMS = {
   },
 
   prototype: {
+    title: 'Struktur Program DenganPrototypeApp.java',
     pills: [
       { label: 'Biru = Prototype', variant: 'creator' },
       { label: 'Hijau = Concrete Prototype', variant: 'product' },
     ],
-    caption: 'Gambar 1. Struktur Kode 2. Setiap subclass menyalin dirinya sendiri lewat copy constructor di dalam clone().',
-    legend: [
-      'garis tegas + segitiga kosong = extends',
-      'garis putus + panah = memanggil clone()',
-    ],
+    captionNumber: 'Gambar 2.',
+    captionText:
+      'Penerapan Prototype pada duplikasi bentuk grafis. `CanvasDuplicator` memanggil `clone()` pada `Shape`, lalu `Circle` dan `Rectangle` menggandakan dirinya masing-masing melalui copy constructor.',
     buildChart: (isLight) => {
-      const neutralStyle = isLight
-        ? 'fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a'
-        : 'fill:#111a2b,stroke:#64748b,stroke-width:2px,color:#f8fafc'
-      const protoStyle = isLight
-        ? 'fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e293b'
-        : 'fill:#13233f,stroke:#3b82f6,stroke-width:2px,color:#f8fafc'
-      const concreteStyle = isLight
-        ? 'fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#1e293b'
-        : 'fill:#0e2922,stroke:#10b981,stroke-width:2px,color:#f8fafc'
-
+      const p = palette(isLight)
       return `classDiagram
     direction TB
 
@@ -421,10 +623,10 @@ export const UML_DIAGRAMS = {
     Shape <|-- Circle
     Shape <|-- Rectangle
 
-    style CanvasDuplicator ${neutralStyle}
-    style Shape ${protoStyle}
-    style Circle ${concreteStyle}
-    style Rectangle ${concreteStyle}`
+    style CanvasDuplicator ${p.neutral}
+    style Shape ${p.blue}
+    style Circle ${p.green}
+    style Rectangle ${p.green}`
     },
     roles: [
       {

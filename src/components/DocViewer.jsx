@@ -6,13 +6,14 @@ import StepTraceInteractive from './StepTraceInteractive'
 import CollapsibleAnswer from './CollapsibleAnswer'
 
 function renderContentBlock(block, idx, docId, onJumpToSection) {
+  const blockKey = `${docId}-${idx}`
   switch (block.type) {
     case 'text':
-      return <RichText key={idx} text={block.text} />
+      return <RichText key={blockKey} text={block.text} />
 
     case 'heading':
       return (
-        <h3 key={idx} id={block.id} className="docs-h3">
+        <h3 key={blockKey} id={block.id} className="docs-h3">
           {block.text}
         </h3>
       )
@@ -20,7 +21,7 @@ function renderContentBlock(block, idx, docId, onJumpToSection) {
     case 'code':
       return (
         <CodeBlock
-          key={idx}
+          key={blockKey}
           label={block.label}
           title={block.title}
           language={block.language || 'java'}
@@ -32,15 +33,15 @@ function renderContentBlock(block, idx, docId, onJumpToSection) {
       )
 
     case 'callout':
-      return <CalloutBox key={idx} type={block.calloutType} title={block.title} text={block.text} />
+      return <CalloutBox key={blockKey} type={block.calloutType} title={block.title} text={block.text} />
 
     case 'uml':
-      return <MermaidDiagram key={idx} diagram={block.diagram || 'factory-method'} />
+      return <MermaidDiagram key={blockKey} diagram={block.diagram || 'factory-method'} />
 
     case 'trace':
       return (
         <StepTraceInteractive
-          key={idx}
+          key={blockKey}
           steps={block.steps}
           closingText={block.closingText}
           closingSnippet={block.closingSnippet}

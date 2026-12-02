@@ -80,9 +80,58 @@ export const builderDoc = {
       ],
     },
     {
+      id: 'bld-pengertian-struktur',
+      navLabel: '1. Pengertian, Struktur & Kapan Digunakan',
+      title: '1. Pengertian, Struktur, dan Kapan Digunakan',
+      subsections: [
+        { id: 'bld-definisi-awal', title: 'Definisi' },
+        { id: 'bld-struktur-umum', title: 'Gambar Struktur Umum' },
+        { id: 'bld-kapan-digunakan', title: 'Kapan Digunakan' },
+      ],
+      blocks: [
+        {
+          type: 'heading',
+          id: 'bld-definisi-awal',
+          text: 'Definisi',
+        },
+        {
+          type: 'callout',
+          calloutType: 'definisi',
+          title: 'DEFINISI',
+          text: `**Builder** adalah creational design pattern (Gang of Four) yang memisahkan proses konstruksi suatu objek kompleks dari representasinya, sehingga langkah perakitan yang sama dapat menghasilkan representasi objek yang berbeda.`,
+        },
+        {
+          type: 'text',
+          text: `Gagasan intinya adalah merakit objek kompleks secara bertahap lewat langkah-langkah kecil yang jelas, alih-alih memadatkan seluruh parameter ke dalam satu constructor raksasa atau membuat terlalu banyak subclass.`,
+        },
+        {
+          type: 'heading',
+          id: 'bld-struktur-umum',
+          text: 'Gambar Struktur Umum',
+        },
+        {
+          type: 'text',
+          text: `Berikut peta hubungan antar-peran pada pola Builder secara umum sebelum masuk ke studi kasus:`,
+        },
+        {
+          type: 'uml',
+          diagram: 'builder-generic',
+        },
+        {
+          type: 'heading',
+          id: 'bld-kapan-digunakan',
+          text: 'Kapan Digunakan',
+        },
+        {
+          type: 'text',
+          text: `- Ketika objek membutuhkan banyak konfigurasi opsional sehingga constructor-nya mulai terlalu panjang (*Telescoping Constructor*) penuh argumen \`true\`/\`false\`/\`null\`.\n- Ketika algoritma pembuatan objek harus independen dari komponen penyusunnya dan dapat dipakai untuk menghasilkan **beragam representasi berbeda** (misal objek \`Car\` dan dokumen \`Manual\`).\n- Ketika proses perakitan memerlukan kontrol bertahap sebelum objek akhir siap dipakai.`,
+        },
+      ],
+    },
+    {
       id: 'bld-latar-belakang',
-      navLabel: '1. Latar Belakang Masalah',
-      title: '1. Latar Belakang Masalah',
+      navLabel: '2. Latar Belakang Masalah',
+      title: '2. Latar Belakang Masalah',
       blocks: [
         {
           type: 'text',
@@ -195,8 +244,8 @@ Car suvCar = new Car("SUV", 4, 2.5, "MANUAL", false, true);`,
     },
     {
       id: 'bld-masalah-kode',
-      navLabel: '2. Masalah pada Kode Tersebut',
-      title: '2. Masalah pada Kode Tersebut',
+      navLabel: '3. Masalah pada Kode Tersebut',
+      title: '3. Masalah pada Kode Tersebut',
       blocks: [
         {
           type: 'text',
@@ -271,8 +320,8 @@ Manual sportsManual = new Manual("SPORTS_CAR", 2, 3.0, "SEMI_AUTOMATIC", true, t
     },
     {
       id: 'bld-alasan-pattern',
-      navLabel: '3. Alasan Builder Digunakan',
-      title: '3. Alasan Builder Digunakan',
+      navLabel: '4. Alasan Builder Digunakan',
+      title: '4. Alasan Builder Digunakan',
       blocks: [
         {
           type: 'text',
@@ -321,8 +370,8 @@ class Director {
     },
     {
       id: 'bld-implementasi',
-      navLabel: '4. Implementasi Builder',
-      title: '4. Implementasi Builder',
+      navLabel: '5. Implementasi Builder',
+      title: '5. Implementasi Builder',
       blocks: [
         {
           type: 'text',
@@ -518,19 +567,19 @@ Mobil SUV | Kursi: 4 | Mesin: 2.5L | Transmisi: MANUAL | TripComputer: Tidak | G
     },
     {
       id: 'bld-penjelasan-kode',
-      navLabel: '5. Penjelasan Kode',
-      title: '5. Penjelasan Kode',
+      navLabel: '6. Penjelasan Kode',
+      title: '6. Penjelasan Kode',
       subsections: [
-        { id: 'bld-sub-peran', title: '5.1 Pembagian peran' },
-        { id: 'bld-sub-berjalan', title: '5.2 Yang terjadi saat program berjalan' },
-        { id: 'bld-sub-perbedaan', title: '5.3 Perbedaannya dengan versi tanpa Builder' },
-        { id: 'bld-sub-harga', title: '5.4 Harga yang dibayar dan batasannya' },
+        { id: 'bld-sub-peran', title: '6.1 Pembagian peran' },
+        { id: 'bld-sub-berjalan', title: '6.2 Yang terjadi saat program berjalan' },
+        { id: 'bld-sub-perbedaan', title: '6.3 Perbedaannya dengan versi tanpa Builder' },
+        { id: 'bld-sub-harga', title: '6.4 Harga yang dibayar dan batasannya' },
       ],
       blocks: [
         {
           type: 'heading',
           id: 'bld-sub-peran',
-          text: '5.1 Pembagian peran',
+          text: '6.1 Pembagian peran',
         },
         {
           type: 'text',
@@ -547,7 +596,7 @@ Mobil SUV | Kursi: 4 | Mesin: 2.5L | Transmisi: MANUAL | TripComputer: Tidak | G
         {
           type: 'heading',
           id: 'bld-sub-berjalan',
-          text: '5.2 Yang terjadi saat program berjalan',
+          text: '6.2 Yang terjadi saat program berjalan',
         },
         {
           type: 'text',
@@ -606,7 +655,7 @@ Manual sportsManual = manualBuilder.getResult();`,
         {
           type: 'heading',
           id: 'bld-sub-perbedaan',
-          text: '5.3 Perbedaannya dengan versi tanpa Builder',
+          text: '6.3 Perbedaannya dengan versi tanpa Builder',
         },
         {
           type: 'table',
@@ -637,7 +686,7 @@ Manual sportsManual = manualBuilder.getResult();`,
         {
           type: 'heading',
           id: 'bld-sub-harga',
-          text: '5.4 Harga yang dibayar dan batasannya',
+          text: '6.4 Harga yang dibayar dan batasannya',
         },
         {
           type: 'text',
@@ -657,8 +706,8 @@ Manual sportsManual = manualBuilder.getResult();`,
     },
     {
       id: 'bld-latihan',
-      navLabel: '6. Latihan',
-      title: '6. Latihan',
+      navLabel: '7. Latihan',
+      title: '7. Latihan',
       blocks: [
         {
           type: 'text',

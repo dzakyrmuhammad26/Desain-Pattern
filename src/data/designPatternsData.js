@@ -140,9 +140,58 @@ java TanpaFactoryApp`,
       ],
     },
     {
+      id: 'fm-pengertian-struktur',
+      navLabel: '1. Pengertian, Struktur & Kapan Digunakan',
+      title: '1. Pengertian, Struktur, dan Kapan Digunakan',
+      subsections: [
+        { id: 'fm-definisi-awal', title: 'Definisi' },
+        { id: 'fm-struktur-umum', title: 'Gambar Struktur Umum' },
+        { id: 'fm-kapan-digunakan', title: 'Kapan Digunakan' },
+      ],
+      blocks: [
+        {
+          type: 'heading',
+          id: 'fm-definisi-awal',
+          text: 'Definisi',
+        },
+        {
+          type: 'callout',
+          calloutType: 'definisi',
+          title: 'DEFINISI',
+          text: `**Factory Method** adalah creational design pattern (Gang of Four) yang mendefinisikan sebuah method di superclass untuk membuat objek, sementara subclass yang menentukan objek konkret apa yang akan dibuat.`,
+        },
+        {
+          type: 'text',
+          text: `Secara sederhana: daripada kode utama langsung menuliskan \`new ClassKonkret()\` di tengah-tengah alur kerjanya, pembuatan objek diserahkan ke sebuah *factory method* agar subclass bisa mengganti jenis objek yang diproduksi tanpa mengubah alur utama di superclass.`,
+        },
+        {
+          type: 'heading',
+          id: 'fm-struktur-umum',
+          text: 'Gambar Struktur Umum',
+        },
+        {
+          type: 'text',
+          text: `Sebelum masuk ke studi kasus program Java, perhatikan peta hubungan antar-peran berikut sebagai gambaran besarnya:`,
+        },
+        {
+          type: 'uml',
+          diagram: 'factory-method-generic',
+        },
+        {
+          type: 'heading',
+          id: 'fm-kapan-digunakan',
+          text: 'Kapan Digunakan',
+        },
+        {
+          type: 'text',
+          text: `- Ketika alur kerja di class induk sama, tetapi jenis objek yang dipakai di dalamnya berbeda-beda tergantung konteks.\n- Ketika kamu belum tahu di awal semua jenis objek konkret yang mungkin dibutuhkan nanti, dan ingin jenis baru cukup ditambah lewat subclass tanpa mengedit kode yang sudah berjalan.\n- Ketika kode pemakai objek hanya boleh bergantung pada kontrak \`interface\`/\`abstract\`, bukan pada class konkretnya.`,
+        },
+      ],
+    },
+    {
       id: 'latar-belakang',
-      navLabel: '1. Latar Belakang Masalah',
-      title: '1. Latar Belakang Masalah',
+      navLabel: '2. Latar Belakang Masalah',
+      title: '2. Latar Belakang Masalah',
       blocks: [
         {
           type: 'text',
@@ -237,8 +286,8 @@ if (tipe.equals("EMAIL")) {
     },
     {
       id: 'masalah-kode',
-      navLabel: '2. Masalah pada Kode Tersebut',
-      title: '2. Masalah pada Kode Tersebut',
+      navLabel: '3. Masalah pada Kode Tersebut',
+      title: '3. Masalah pada Kode Tersebut',
       blocks: [
         {
           type: 'text',
@@ -345,8 +394,8 @@ service.kirim("EMAL", "Halo, pesanan Anda sedang diproses!");   // salah ketik, 
     },
     {
       id: 'alasan-pattern',
-      navLabel: '3. Alasan Factory Method Digunakan',
-      title: '3. Alasan Factory Method Digunakan',
+      navLabel: '4. Alasan Factory Method Digunakan',
+      title: '4. Alasan Factory Method Digunakan',
       blocks: [
         {
           type: 'text',
@@ -383,7 +432,7 @@ service.kirim("EMAL", "Halo, pesanan Anda sedang diproses!");   // salah ketik, 
         },
         {
           type: 'text',
-          text: `Ketiga langkah itu menghasilkan bentuk berikut. Kodenya dibahas lengkap di bagian 4 dan 5.`,
+          text: `Ketiga langkah itu menghasilkan bentuk berikut. Kodenya dibahas lengkap di bagian 5 dan 6.`,
         },
         {
           type: 'code',
@@ -419,12 +468,12 @@ service.kirim("EMAL", "Halo, pesanan Anda sedang diproses!");   // salah ketik, 
     },
     {
       id: 'implementasi',
-      navLabel: '4. Implementasi Factory Method',
-      title: '4. Implementasi Factory Method',
+      navLabel: '5. Implementasi Factory Method',
+      title: '5. Implementasi Factory Method',
       blocks: [
         {
           type: 'text',
-          text: `Studi kasusnya sama dan hasil yang dicetak juga sama. Yang berubah hanya cara objek notifikasi dibuat. Komentar di dalam kode menandai peran setiap class; penjelasannya ada di bagian 5.`,
+          text: `Studi kasusnya sama dan hasil yang dicetak juga sama. Yang berubah hanya cara objek notifikasi dibuat. Komentar di dalam kode menandai peran setiap class; penjelasannya ada di bagian 6.`,
         },
         {
           type: 'code',
@@ -510,19 +559,19 @@ Notifikasi selesai dikirim.`,
     },
     {
       id: 'penjelasan-kode',
-      navLabel: '5. Penjelasan Kode',
-      title: '5. Penjelasan Kode',
+      navLabel: '6. Penjelasan Kode',
+      title: '6. Penjelasan Kode',
       subsections: [
-        { id: 'sub-pembagian-peran', title: '5.1 Pembagian peran' },
-        { id: 'sub-saat-berjalan', title: '5.2 Yang terjadi saat program berjalan' },
-        { id: 'sub-perbedaan', title: '5.3 Perbedaannya dengan versi tanpa Factory Method' },
-        { id: 'sub-harga-batasan', title: '5.4 Harga yang dibayar dan batasannya' },
+        { id: 'sub-pembagian-peran', title: '6.1 Pembagian peran' },
+        { id: 'sub-saat-berjalan', title: '6.2 Yang terjadi saat program berjalan' },
+        { id: 'sub-perbedaan', title: '6.3 Perbedaannya dengan versi tanpa Factory Method' },
+        { id: 'sub-harga-batasan', title: '6.4 Harga yang dibayar dan batasannya' },
       ],
       blocks: [
         {
           type: 'heading',
           id: 'sub-pembagian-peran',
-          text: '5.1 Pembagian peran',
+          text: '6.1 Pembagian peran',
         },
         {
           type: 'text',
@@ -637,7 +686,7 @@ class SmsService extends NotificationService {
         {
           type: 'heading',
           id: 'sub-saat-berjalan',
-          text: '5.2 Yang terjadi saat program berjalan',
+          text: '6.2 Yang terjadi saat program berjalan',
         },
         {
           type: 'text',
@@ -705,7 +754,7 @@ service.kirim("Kode OTP Anda: 482910");`,
         {
           type: 'heading',
           id: 'sub-perbedaan',
-          text: '5.3 Perbedaannya dengan versi tanpa Factory Method',
+          text: '6.3 Perbedaannya dengan versi tanpa Factory Method',
         },
         {
           type: 'text',
@@ -813,7 +862,7 @@ class PushService extends NotificationService {
         {
           type: 'heading',
           id: 'sub-harga-batasan',
-          text: '5.4 Harga yang dibayar dan batasannya',
+          text: '6.4 Harga yang dibayar dan batasannya',
         },
         {
           type: 'text',
@@ -861,8 +910,8 @@ service = new SmsService();`,
     },
     {
       id: 'latihan',
-      navLabel: '6. Latihan',
-      title: '6. Latihan',
+      navLabel: '7. Latihan',
+      title: '7. Latihan',
       blocks: [
         {
           type: 'text',
@@ -912,7 +961,7 @@ service = new SmsService();`,
       blocks: [
         {
           type: 'text',
-          text: `Semua kunci jawaban di bawah ini **disembunyikan secara default**. Pastikan kamu sudah mencoba mengerjakan soal di Bagian 6 terlebih dahulu sebelum membuka masing-masing jawaban.`,
+          text: `Semua kunci jawaban di bawah ini **disembunyikan secara default**. Pastikan kamu sudah mencoba mengerjakan soal di Bagian 7 terlebih dahulu sebelum membuka masing-masing jawaban.`,
         },
         {
           type: 'answers',

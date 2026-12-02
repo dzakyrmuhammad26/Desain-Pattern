@@ -52,9 +52,58 @@ export const prototypeDoc = {
       ],
     },
     {
+      id: 'prt-pengertian-struktur',
+      navLabel: '1. Pengertian, Struktur & Kapan Digunakan',
+      title: '1. Pengertian, Struktur, dan Kapan Digunakan',
+      subsections: [
+        { id: 'prt-definisi-awal', title: 'Definisi' },
+        { id: 'prt-struktur-umum', title: 'Gambar Struktur Umum' },
+        { id: 'prt-kapan-digunakan', title: 'Kapan Digunakan' },
+      ],
+      blocks: [
+        {
+          type: 'heading',
+          id: 'prt-definisi-awal',
+          text: 'Definisi',
+        },
+        {
+          type: 'callout',
+          calloutType: 'definisi',
+          title: 'DEFINISI',
+          text: `**Prototype** (dikenal juga sebagai **Clone**) adalah creational design pattern (Gang of Four) yang memungkinkan penyalinan objek yang sudah ada tanpa membuat kode bergantung pada class konkret dari objek tersebut.`,
+        },
+        {
+          type: 'text',
+          text: `Inti polanya adalah mendelegasikan proses duplikasi ke objek itu sendiri melalui method \`clone()\`, sehingga seluruh atribut (termasuk yang \`private\`) dapat disalin secara utuh tanpa \`instanceof\` dari kode luar.`,
+        },
+        {
+          type: 'heading',
+          id: 'prt-struktur-umum',
+          text: 'Gambar Struktur Umum',
+        },
+        {
+          type: 'text',
+          text: `Berikut peta hubungan antar-peran pada pola Prototype secara umum sebelum masuk ke studi kasus:`,
+        },
+        {
+          type: 'uml',
+          diagram: 'prototype-generic',
+        },
+        {
+          type: 'heading',
+          id: 'prt-kapan-digunakan',
+          text: 'Kapan Digunakan',
+        },
+        {
+          type: 'text',
+          text: `- Ketika kode pemakai harus menggandakan objek yang hanya dikenal lewat \`interface\` atau \`superclass\` (tanpa bergantung pada class konkretnya).\n- Ketika pembuatan objek dari nol terlalu rumit atau memakan banyak sumber daya (*resources*), sehingga lebih praktis menyalin objek prakonfigurasi (*Prototype Registry*).\n- Ketika objek memiliki field \`private\` yang tidak boleh dibuka ke luar hanya demi proses penyalinan.`,
+        },
+      ],
+    },
+    {
       id: 'prt-latar-belakang',
-      navLabel: '1. Latar Belakang Masalah',
-      title: '1. Latar Belakang Masalah',
+      navLabel: '2. Latar Belakang Masalah',
+      title: '2. Latar Belakang Masalah',
       blocks: [
         {
           type: 'text',
@@ -207,8 +256,8 @@ Index 1 | Objek berbeda: true | Isi identik: true`,
     },
     {
       id: 'prt-masalah-kode',
-      navLabel: '2. Masalah pada Kode Tersebut',
-      title: '2. Masalah pada Kode Tersebut',
+      navLabel: '3. Masalah pada Kode Tersebut',
+      title: '3. Masalah pada Kode Tersebut',
       blocks: [
         {
           type: 'text',
@@ -283,8 +332,8 @@ tiruan.radius = asli.radius;  // ERROR saat kompilasi! radius bersifat private`,
     },
     {
       id: 'prt-alasan-pattern',
-      navLabel: '3. Alasan Prototype Digunakan',
-      title: '3. Alasan Prototype Digunakan',
+      navLabel: '4. Alasan Prototype Digunakan',
+      title: '4. Alasan Prototype Digunakan',
       blocks: [
         {
           type: 'text',
@@ -332,8 +381,8 @@ class Circle extends Shape {
     },
     {
       id: 'prt-implementasi',
-      navLabel: '4. Implementasi Prototype',
-      title: '4. Implementasi Prototype',
+      navLabel: '5. Implementasi Prototype',
+      title: '5. Implementasi Prototype',
       blocks: [
         {
           type: 'text',
@@ -483,19 +532,19 @@ Index 1 | Objek berbeda: true | Isi identik: true`,
     },
     {
       id: 'prt-penjelasan-kode',
-      navLabel: '5. Penjelasan Kode',
-      title: '5. Penjelasan Kode',
+      navLabel: '6. Penjelasan Kode',
+      title: '6. Penjelasan Kode',
       subsections: [
-        { id: 'prt-sub-peran', title: '5.1 Pembagian peran' },
-        { id: 'prt-sub-berjalan', title: '5.2 Yang terjadi saat program berjalan' },
-        { id: 'prt-sub-perbedaan', title: '5.3 Perbedaannya dengan versi tanpa Prototype' },
-        { id: 'prt-sub-harga', title: '5.4 Harga yang dibayar dan batasannya' },
+        { id: 'prt-sub-peran', title: '6.1 Pembagian peran' },
+        { id: 'prt-sub-berjalan', title: '6.2 Yang terjadi saat program berjalan' },
+        { id: 'prt-sub-perbedaan', title: '6.3 Perbedaannya dengan versi tanpa Prototype' },
+        { id: 'prt-sub-harga', title: '6.4 Harga yang dibayar dan batasannya' },
       ],
       blocks: [
         {
           type: 'heading',
           id: 'prt-sub-peran',
-          text: '5.1 Pembagian peran',
+          text: '6.1 Pembagian peran',
         },
         {
           type: 'text',
@@ -512,7 +561,7 @@ Index 1 | Objek berbeda: true | Isi identik: true`,
         {
           type: 'heading',
           id: 'prt-sub-berjalan',
-          text: '5.2 Yang terjadi saat program berjalan',
+          text: '6.2 Yang terjadi saat program berjalan',
         },
         {
           type: 'text',
@@ -567,7 +616,7 @@ boolean isiIdentik = shapes.get(i).equals(shapesCopy.get(i));`,
         {
           type: 'heading',
           id: 'prt-sub-perbedaan',
-          text: '5.3 Perbedaannya dengan versi tanpa Prototype',
+          text: '6.3 Perbedaannya dengan versi tanpa Prototype',
         },
         {
           type: 'code',
@@ -599,7 +648,7 @@ boolean isiIdentik = shapes.get(i).equals(shapesCopy.get(i));`,
         {
           type: 'heading',
           id: 'prt-sub-harga',
-          text: '5.4 Harga yang dibayar dan batasannya',
+          text: '6.4 Harga yang dibayar dan batasannya',
         },
         {
           type: 'text',
@@ -619,8 +668,8 @@ boolean isiIdentik = shapes.get(i).equals(shapesCopy.get(i));`,
     },
     {
       id: 'prt-latihan',
-      navLabel: '6. Latihan',
-      title: '6. Latihan',
+      navLabel: '7. Latihan',
+      title: '7. Latihan',
       blocks: [
         {
           type: 'text',
